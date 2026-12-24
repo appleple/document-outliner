@@ -26,9 +26,6 @@ export default class MakeList {
   }
 
   public getHtml(): string {
-    if (!this.outline) {
-      throw new Error("No sectioning contents.");
-    }
     this.build(this.outline.getOutline(), 1);
     return this.html;
   }

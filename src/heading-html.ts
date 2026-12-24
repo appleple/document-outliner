@@ -6,7 +6,7 @@ const decode = (value: string): string => {
   }
 };
 
-const withoutHash = (url: string): string => url.split("#")[0] ?? "";
+const withoutHash = (url: string): string => url.split("#")[0];
 
 const isLinkTo = (link: HTMLAnchorElement, id: string): boolean => {
   const href = link.getAttribute("href") ?? "";

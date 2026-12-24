@@ -252,17 +252,16 @@ export default class DocumentOutliner {
       // 2. Pop the top element from the stack, and let the current outline target be that element.
       this.currentOutlineTarget = this.stack.pop() as OutlineType;
       // 3. Let current section be the last section in the outline of the current outline target element.
-      this.currentSection = this.currentOutlineTarget
+      const lastSection = this.currentOutlineTarget
         .getOutline()
         .getLastSection();
+      this.currentSection = lastSection;
       // 4. Append the outline of the sectioning content element being exited to the current section. (This does not change which section is the last section in the outline.)
       tmpOutline
         .getOutline()
         .getSections()
         .forEach((section) => {
-          if (this.currentSection) {
-            this.currentSection.addSection(section);
-          }
+          lastSection.addSection(section);
         });
       return;
     }
@@ -277,9 +276,9 @@ export default class DocumentOutliner {
         this.currentSection.setImplied(true);
       }
       // 2. Let current section be current outline target's parent section.
-      if (this.currentOutlineTarget) {
-        this.currentSection = this.currentOutlineTarget.getParentSection();
-      }
+      this.currentSection = (
+        this.currentOutlineTarget as OutlineType
+      ).getParentSection();
       // 3. Pop the top element from the stack, and let the current outline target be that element.
       this.currentOutlineTarget = this.stack.pop() as OutlineType;
       return;

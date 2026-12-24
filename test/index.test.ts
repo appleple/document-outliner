@@ -77,6 +77,18 @@ describe("オプション", () => {
     expect(result.firstElementChild?.tagName).toBe("UL");
   });
 
+  test("listType が文字列でも配列でもなければ ol にする", () => {
+    const result = makeList("<h1>A</h1>", { listType: undefined });
+    expect(result.firstElementChild?.tagName).toBe("OL");
+  });
+
+  test("配列の listType が階層より短ければ、最初の種類を使う", () => {
+    const result = makeList("<h1>A</h1><h2>B</h2>", {
+      listType: ["ul"] as unknown as "ul",
+    });
+    expect(texts(result, "ul > li > ul > li")).toEqual(["B"]);
+  });
+
   test("引用の中の見出しは、外側の目次に含めない", () => {
     const quote =
       "<blockquote><h1>Q</h1><blockquote><p>text</p></blockquote></blockquote>";

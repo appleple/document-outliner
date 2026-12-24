@@ -58,4 +58,11 @@ describe("jQuery プラグイン", () => {
     expect(source.documentOutliner(".result", {})).toBe(source);
     expectSameList();
   });
+
+  test("対象の要素が無ければ例外を投げる", () => {
+    load("jquery-plugin");
+    expect(() => jquery(".not-found").documentOutliner(".result", {})).toThrow(
+      "No sectioning contents.",
+    );
+  });
 });

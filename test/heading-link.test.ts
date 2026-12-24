@@ -54,6 +54,13 @@ describe("見出しの中のリンク", () => {
     );
   });
 
+  test("href の無い a 要素は、文字だけを残す", () => {
+    const result = makeList('<h2 id="a"><a name="old">Title</a></h2>');
+    expect(result.innerHTML).toBe(
+      '<ol class="level-1"><li><a href="#a">Title</a></li></ol>',
+    );
+  });
+
   test("デコードできないリンク先でも、目次を作れる", () => {
     const result = makeList('<h2 id="a">Title<a href="#%">!</a></h2>');
     expect(items(result)).toEqual(["Title!"]);
