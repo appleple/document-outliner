@@ -92,6 +92,27 @@ describe("オプション", () => {
     expect(texts(makeList(html), "a")).toEqual(["A"]);
   });
 
+  test("listType を階層ごとに変えても、すべての項目をリストの中に出力する", () => {
+    const result = makeList("<h1>A</h1><h2>B</h2><h1>C</h1>", {
+      listType: ["ul", "ol"] as unknown as "ul",
+    });
+    expect(result.innerHTML).toBe(
+      '<ul class="level-1"><li><a href="#header-1">A</a>' +
+        '<ol class="level-2"><li><a href="#header-2">B</a></li></ol></li>' +
+        '<li><a href="#header-3">C</a></li></ul>',
+    );
+  });
+
+  test("中の見出しをすべて除いても、外側の見出しの文字を欠けさせない", () => {
+    const excluded =
+      '<section><p>text</p><section><h2 class="x">B</h2></section></section>';
+    const result = makeList(`<h1>Heading</h1>${excluded}`, {
+      exceptClass: "x",
+      link: false,
+    });
+    expect(result.innerHTML).toBe('<ol class="level-1"><li>Heading</li></ol>');
+  });
+
   test("見出しが無ければ空にする", () => {
     expect(makeList("<p>text</p>").innerHTML).toBe("");
   });

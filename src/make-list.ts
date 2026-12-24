@@ -64,7 +64,7 @@ export default class MakeList {
     }
     this.buildSections(outline.getSections(), hasHeading, level);
     if (hasHeading) {
-      this.html += `</${this.getListType(level)}>`;
+      this.html += `</${this.getListType(level - 1)}>`;
     }
   }
 
@@ -93,15 +93,15 @@ export default class MakeList {
         }
         this.html += "</li>";
       } else if (section.getSections().length > 0) {
+        const before = this.html;
         if (hasHeading) {
           this.html += "<li>";
         }
-        const tmp = this.html;
+        const opened = this.html;
         this.build(section, nextLevel);
-        if (tmp === this.html) {
-          this.html = this.html.slice(0, "<li>".length * -1);
-        }
-        if (hasHeading) {
+        if (opened === this.html) {
+          this.html = before;
+        } else if (hasHeading) {
           this.html += "</li>";
         }
       }
