@@ -2,45 +2,64 @@
   "name": "document-outliner",
   "version": "1.1.3",
   "description": "HTML5 Outliner.",
-  "main": "lib/index.js",
-  "type": "lib/index.d.ts",
+  "homepage": "https://appleple.github.io/document-outliner/",
+  "main": "./lib/index.js",
+  "module": "./lib/index.mjs",
+  "types": "./lib/types/index.d.ts",
+  "files": [
+    "lib",
+    "bundle"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
-    "test": "jest",
-    "dev": "webpack-dev-server --config webpack.dev.js",
-    "build": "webpack --config webpack.prod.js",
-    "build:lib": "tsc",
-    "np": "np --no-cleanup",
-    "deploy": "npm-run-all -s build build:lib test np"
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "biome check --write ./src ./test",
+    "lint:ci": "biome ci ./src ./test",
+    "typecheck": "tsc --noEmit",
+    "build": "npm run build:js && npm run build:types",
+    "build:js": "tsup",
+    "build:types": "tsc -p tsconfig.build.json",
+    "dev": "vite",
+    "prepare": "husky",
+    "prepack": "npm run lint:ci && npm run typecheck && npm run test:coverage && npm run build",
+    "release:patch": "npm version patch && git push --follow-tags",
+    "release:minor": "npm version minor && git push --follow-tags",
+    "release:major": "npm version major && git push --follow-tags"
+  },
+  "lint-staged": {
+    "./{src,test}/**/*.{js,ts}": [
+      "biome check --write"
+    ]
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/appleple/document-outliner"
+    "url": "git+https://github.com/appleple/document-outliner.git"
   },
   "keywords": [
     "html5",
     "outline"
   ],
-  "homepage": "https://appleple.github.io/document-outliner/",
   "author": {
     "name": "Atsushi Ito (atsu666)",
     "email": "ito@appleple.com"
   },
   "license": "MIT",
   "devDependencies": {
-    "awesome-typescript-loader": "^5.2.1",
-    "html-minifier": "^3.5.21",
-    "jest": "^23.6.0",
-    "jest-puppeteer": "^3.7.0",
-    "np": "^3.1.0",
-    "npm-run-all": "^4.1.5",
-    "puppeteer": "^1.11.0",
-    "typescript": "^3.2.2",
-    "webpack": "^4.27.1",
-    "webpack-cli": "^3.1.2",
-    "webpack-dev-server": "^3.1.10",
-    "webpack-merge": "^4.1.5"
-  },
-  "dependencies": {
-    "@types/jquery": "^3.3.28"
+    "@biomejs/biome": "^2.6.11",
+    "@types/jquery": "^4.0.1",
+    "@types/node": "^24.19.5",
+    "@vitest/coverage-v8": "^5.1.2",
+    "husky": "^9.1.7",
+    "jquery": "^4.1.0",
+    "jsdom": "^31.3.0",
+    "lint-staged": "^17.7.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   }
 }

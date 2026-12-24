@@ -1,6 +1,5 @@
 # document-outliner
 [![npm version](https://badge.fury.io/js/document-outliner.svg)](https://badge.fury.io/js/document-outliner)
-[![CircleCI](https://circleci.com/gh/appleple/document-outliner/tree/master.svg?style=shield)](https://circleci.com/gh/appleple/document-outliner/tree/master)
 [![npm download](http://img.shields.io/npm/dm/document-outliner.svg)](https://www.npmjs.com/package/document-outliner)
 [![GitHub license](https://img.shields.io/badge/license-MIT-brightgreen.svg)](https://raw.githubusercontent.com/appleple/document-outliner/master/LICENSE)
 
@@ -26,7 +25,7 @@ npm install document-outliner
 yarn add document-outliner
 ```
 
-#### vid cdn
+#### via cdn
 
 ```html
 <script src="https://unpkg.com/document-outliner@latest/bundle/document-outliner.js"></script>
@@ -68,7 +67,8 @@ $(function () {
 | listClassName | ol/ul class name | '' |
 | itemClassName | li class name | '' |
 | linkClassName | link class name | '' |
-| anchorName | anchor link name ($1 is to be link number) | 'heading-$1' |
+| anchorName | anchor link name ($1 is to be link number) | 'header-$1' |
+| exceptClass | class name of the headings to leave out | '' |
 | levelLimit | limit on number of level | 99 |
 
 ## Example
@@ -193,6 +193,27 @@ outliner.makeList('.outline', {
   </section>
 </div>
 ```
+
+## Development
+
+`lib/` と `bundle/` はビルド成果物のため Git では管理せず、`npm publish` 時（`prepack`）に生成します。
+
+```sh
+npm ci
+npm run dev             # examples/ を開発用サーバーで確認
+npm test                # テスト
+npm run lint            # Lint と整形
+npm run build           # lib/ (CJS/ESM) と bundle/ (ブラウザ向け) を生成
+```
+
+### Release
+
+```sh
+npm run release:patch   # minor / major も同様
+```
+
+`v*.*.*` タグを push すると、GitHub Actions が npm の Trusted Publishing (OIDC) で公開します。
+事前に npmjs.com 側で、このリポジトリの `publish.yml` を Trusted Publisher として登録してください。
 
 ## Licence
 

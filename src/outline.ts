@@ -1,9 +1,8 @@
-import {SectionType, OutlineType, NodeType} from "./type";
+import type { NodeType, OutlineType, SectionType } from "./type";
 
 type SectionsType = Array<SectionType>;
 
 export default class Outline {
-
   protected sections: SectionsType = [];
   protected parentSection: SectionType | null = null;
   protected node: NodeType = null;
