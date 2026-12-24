@@ -1,5 +1,5 @@
 import type { ConfigType, OptionsType, OutlineType, SectionType } from "./type";
-import { isHeadingContent } from "./util";
+import { escapeHtml, isHeadingContent } from "./util";
 
 export default class MakeList {
   private readonly outline: OutlineType;
@@ -35,15 +35,15 @@ export default class MakeList {
   protected getListType(level: number): string {
     let defaultType = "ol";
     if (typeof this.options.listType === "string") {
-      if (/ol|ul/.test(this.options.listType)) {
+      if (/^(ol|ul)$/.test(this.options.listType)) {
         return this.options.listType;
       }
     } else if (Array.isArray(this.options.listType)) {
-      if (/ol|ul/.test(this.options.listType[0])) {
+      if (/^(ol|ul)$/.test(this.options.listType[0])) {
         defaultType = this.options.listType[0];
       }
       const type = this.options.listType[level];
-      if (/ol|ul/.test(type)) {
+      if (/^(ol|ul)$/.test(type)) {
         return type;
       }
     }
@@ -57,7 +57,7 @@ export default class MakeList {
     const hasHeading = this.hasHeading(outline.getSections());
     if (hasHeading) {
       const listClassName = this.options.listClassName
-        ? ` ${this.options.listClassName}`
+        ? ` ${escapeHtml(this.options.listClassName)}`
         : "";
       this.html += `<${this.getListType(level - 1)} class="level-${level}${listClassName}">`;
     }
@@ -80,7 +80,7 @@ export default class MakeList {
         !heading.classList.contains(this.options.exceptClass)
       ) {
         const itemClassName = this.options.itemClassName
-          ? ` class="${this.options.itemClassName}"`
+          ? ` class="${escapeHtml(this.options.itemClassName)}"`
           : "";
         if (this.options.link) {
           this.html += `<li${itemClassName}>${this.buildLink(heading)}`;
@@ -109,9 +109,9 @@ export default class MakeList {
 
   protected buildLink(heading: HTMLElement): string {
     const anchorClassName = this.options.linkClassName
-      ? ` class="${this.options.linkClassName}"`
+      ? ` class="${escapeHtml(this.options.linkClassName)}"`
       : "";
-    let anchorName = this.options.anchorName.replace(
+    let anchorName = String(this.options.anchorName).replace(
       /\$1/,
       this.anchor.toString(),
     );
@@ -121,7 +121,7 @@ export default class MakeList {
       heading.id = anchorName;
     }
     this.anchor++;
-    return `<a href="#${anchorName}"${anchorClassName}>${heading.innerHTML}</a>`;
+    return `<a href="#${escapeHtml(anchorName)}"${anchorClassName}>${heading.innerHTML}</a>`;
   }
 
   protected hasHeading(sections: Array<SectionType>): boolean {

@@ -46,7 +46,16 @@ const getHeadingLevel = (el: NodeType): number => {
   return parseInt(el.tagName.toLowerCase().substring(1), 10);
 };
 
+const escapeHtml = (value: string | number): string => {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+};
+
 export {
+  escapeHtml,
   getHeadingLevel,
   isHeadingContent,
   isHidden,
