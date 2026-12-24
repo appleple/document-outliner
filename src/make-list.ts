@@ -1,3 +1,4 @@
+import { getHeadingHtml } from "./heading-html";
 import type { ConfigType, OptionsType, OutlineType, SectionType } from "./type";
 import { escapeHtml, isHeadingContent } from "./util";
 
@@ -85,7 +86,7 @@ export default class MakeList {
         if (this.options.link) {
           this.html += `<li${itemClassName}>${this.buildLink(heading)}`;
         } else {
-          this.html += `<li${itemClassName}>${heading.innerHTML}`;
+          this.html += `<li${itemClassName}>${getHeadingHtml(heading, false)}`;
         }
         if (section.getSections().length > 0) {
           this.build(section, nextLevel);
@@ -121,7 +122,7 @@ export default class MakeList {
       heading.id = anchorName;
     }
     this.anchor++;
-    return `<a href="#${escapeHtml(anchorName)}"${anchorClassName}>${heading.innerHTML}</a>`;
+    return `<a href="#${escapeHtml(anchorName)}"${anchorClassName}>${getHeadingHtml(heading, true)}</a>`;
   }
 
   protected hasHeading(sections: Array<SectionType>): boolean {
