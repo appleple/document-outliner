@@ -1,7 +1,6 @@
-import {NodeType, SectionType} from "./type";
+import type { NodeType, SectionType } from "./type";
 
 export default class Section {
-
   protected node: NodeType = null;
   protected implied: boolean = false;
   protected heading: NodeType = null;
